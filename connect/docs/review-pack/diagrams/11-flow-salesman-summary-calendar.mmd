@@ -1,0 +1,5 @@
+flowchart LR
+  H[HomeScreen: day_sheet today + offline drafts] --> T[TodayScreen: day_sheet by IST date]
+  H --> O[OrdersScreen: list_my_orders 25/page + OrderDateBar]
+  H --> A[AttendanceScreen: my_attendance_month + mark_attendance]
+  H --> P[PayScreen: my_pay -> payable_days, earned_allowance, paid, remaining]

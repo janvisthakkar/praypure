@@ -1,0 +1,24 @@
+erDiagram
+  auth_users ||--|| profiles : user_id
+  employees ||--o{ profiles : employee_id
+  distributors ||--o{ profiles : distributor_id
+  retailers ||--o{ profiles : retailer_id
+  auth_users ||--o{ admin_audit_logs : actor_id
+  employees ||--o{ sales_assignments : employee_id
+  distributors ||--o{ sales_assignments : distributor_id
+  employees ||--o{ attendance : employee_id
+  employees ||--o{ location_pings : employee_id
+  employees ||--o{ daily_distributor : employee_id
+  distributors ||--o{ daily_distributor : distributor_id
+  cities ||--o{ city_areas : city_id
+  cities ||--o{ areas : city_id
+  distributors ||--o{ areas : distributor_id
+  distributors ||--o{ retailers : distributor_id
+  cities ||--o{ retailers : city_id
+  retailers o|--o{ retailers : merged_into_id
+  retailers ||--o{ shop_visits : retailer_id
+  employees ||--o{ shop_visits : employee_id
+  employees ||--o{ employee_payments : employee_id
+  distributors ||--o{ credit_openings : distributor_id
+  distributors ||--o{ payments : distributor_id
+  retailers ||--o{ payments : retailer_id

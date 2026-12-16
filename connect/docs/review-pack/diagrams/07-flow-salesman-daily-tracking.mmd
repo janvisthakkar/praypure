@@ -1,0 +1,15 @@
+flowchart TD
+  A[Salesman opens app] --> B{Today distributor set?}
+  B -->|No| C[set_today_distributor]
+  B -->|Yes| D[mark_attendance]
+  D -->|Admin overrode day| D1[Blocked: admin override protected]
+  A -->|Android| E{Tracking consent?}
+  E -->|Needed| F[TrackingConsent modal]
+  F --> G[syncTracking -> tracking_config]
+  E -->|Done| G
+  G --> H{In IST work phase?}
+  H -->|No| I[flush & stopService]
+  H -->|Yes| J[Start pp-location-tracking foreground service]
+  J --> K{Accuracy <=500m & moved/heartbeat?}
+  K -->|No| L[Drop/skip]
+  K -->|Yes| M[Queue in SecureStore -> record_location_pings]

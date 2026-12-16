@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "PrayPure Connect",
+    "slug": "praypure-connect",
+    "version": "0.1.23",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow PrayPure Connect to hear an order. Nothing is booked until you confirm the quantities.",
+          "speechRecognitionPermission": "Allow PrayPure Connect to turn speech into quantities for you to confirm."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow PrayPure Connect to record the delivery location on an order, save a shop pin, show nearby shops, and record your location during working hours for field tracking.",
+          "locationAlwaysPermission": false,
+          "locationAlwaysAndWhenInUsePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.praypure.connect",
+      "versionCode": 24
+    },
+    "ios": {
+      "bundleIdentifier": "com.praypure.connect",
+      "supportsTablet": true,
+      "buildNumber": "24",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}

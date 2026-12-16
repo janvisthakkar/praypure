@@ -1,0 +1,17 @@
+erDiagram
+  distributors ||--o{ stock_movements : distributor_id
+  products ||--o{ stock_movements : product_id
+  orders o|--o{ stock_movements : order_id
+  stock_orders o|--o{ stock_movements : stock_order_id
+  distributors ||--o{ stock_levels : distributor_id
+  products ||--o{ stock_levels : product_id
+  distributors ||--o{ stock_orders : distributor_id
+  stock_orders ||--o{ stock_order_lines : stock_order_id
+  stock_orders ||--o{ stock_order_history : stock_order_id
+  stock_locations ||--o{ company_stock_movements : location_id
+  products ||--o{ company_stock_movements : product_id
+  stock_locations ||--o{ company_stock_levels : location_id
+  stock_orders ||--o| stock_order_dispatches : stock_order_id
+  stock_order_dispatches ||--o{ stock_order_dispatch_lines : dispatch_id
+  suppliers ||--o{ procurement : supplier_id
+  procurement ||--o{ procurement_lines : procurement_id

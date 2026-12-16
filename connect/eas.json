@@ -1,0 +1,29 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "env": {
+        "EXPO_PUBLIC_ORDER_BOOKING_ENABLED": "false",
+        "EXPO_PUBLIC_GPS_CHECKIN_ENABLED": "false"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "ios-internal": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_ORDER_BOOKING_ENABLED": "true",
+        "EXPO_PUBLIC_GPS_CHECKIN_ENABLED": "true"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "production": {}
+  }
+}

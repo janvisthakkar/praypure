@@ -1,0 +1,13 @@
+flowchart TD
+  A[DistributorOrdersScreen: OrderDateBar + list_my_orders 25/page] --> B{Action?}
+  B -->|Accept| C[change_order_status accept -> approved]
+  B -->|Decline| D[change_order_status decline + reason]
+  B -->|Reopen| R[change_order_status reopen: declined -> approved]
+  B -->|Deliver| E[DeliverOrderModal grouped by collection]
+  E --> F{Server stock check OK?}
+  F -->|Full qty in stock| G[deliver_order_lines -> delivered]
+  F -->|Partial qty in stock| H[deliver_order_lines subset -> partially_delivered]
+  F -->|0 in stock / short| I[Blocked by server: insufficient stock]
+  G --> J[undo_order_delivery per batch + reason]
+  H --> J
+  J --> K[Restores stock_movements -> partially_delivered or approved]

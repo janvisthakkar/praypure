@@ -1,0 +1,9 @@
+flowchart TD
+  A[AdminDashboard 5 Tabs] --> H[Home: Secondary + Primary Sales Today/MTD/YTD + Stock Valuation MRP/Cost]
+  A --> S[Stock Tab]
+  A --> O[Orders: Paged OrderDateBar + Delivered + Audit]
+  A --> T[Team: Salesmen Timeframe Sales + Attendance + Payroll Edit/Void + Map]
+  A --> M[Manage: Distributors Timeframe Sales + Shops Soft-Merge + Catalog + Geo + Settings + Audit]
+  S --> S1[Owned: MAIN-WH & Contractors Grouped Stock + Entry/Transfer/Reconcile]
+  S --> S2[Requests: admin_stock_orders 25/page -> Receive / Fulfil from WH / Undo / Cancel]
+  S --> S3[Distributors: Stock, Adjust+Voice, Order on Behalf+Fulfil, Custom Rates+History, Grouped History]

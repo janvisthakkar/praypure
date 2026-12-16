@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> pending : book_field_order / edit_order
+  pending --> approved : accept (Dist/Admin)
+  pending --> declined : decline + reason
+  approved --> declined : decline + reason
+  declined --> approved : reopen (Dist/Admin)
+  pending --> partially_delivered : deliver_order_lines (stock-checked subset)
+  approved --> partially_delivered : deliver_order_lines (stock-checked subset)
+  partially_delivered --> delivered : deliver_order_lines (remaining)
+  pending --> delivered : deliver all (stock-checked)
+  approved --> delivered : deliver all (stock-checked)
+  delivered --> approved : undo_order_delivery (all reversed)
+  delivered --> partially_delivered : undo_order_delivery (1 batch)
+  partially_delivered --> approved : undo_order_delivery (last batch)
+  pending --> cancelled : cancel + reason (Creator/Admin)
+  approved --> cancelled : cancel + reason (Creator/Admin)

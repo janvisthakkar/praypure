@@ -1,0 +1,10 @@
+flowchart TD
+  A{bookingEnabled?} -->|No| B[Blocked]
+  A -->|Yes| C[Select Shop & Distributor + Load catalogue]
+  C --> D[Add SKUs DZ/Box, Mix lines, Voice input, Free/Price overrides]
+  D --> E[Capture optional GPS location]
+  E --> F[Call book_field_order with persistent request_key]
+  F --> G{Success?}
+  G -->|Yes| H[Clear offline draft + Show WhatsApp slip]
+  G -->|Network error| I[Save to SecureStore offlineDraft queue <=25]
+  I -->|Retry online| F

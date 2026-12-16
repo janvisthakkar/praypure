@@ -1,0 +1,12 @@
+flowchart TD
+  subgraph Edit[Edit / Adjust]
+    E1[order_catalogue] --> E2{Creator edit vs Dist adjust}
+    E2 -->|Creator| E3[edit_order -> resets status to pending]
+    E2 -->|Dist/Admin| E4[adjust_order -> keeps status + discount]
+  end
+  subgraph Repeat[Repeat Order]
+    R1[buildRepeatDraft] --> R2[Filter active SKUs, use fresh catalog price] --> R3[Open BookingScreen]
+  end
+  subgraph WA[WhatsApp Share]
+    W1[orderSlip / daySheet] --> W2[wa.me URL or OS Share.share]
+  end
