@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph Shops[Add Shop & Picker]
+    S1[list_cities / list_shops_in_city / nearby_shops] --> S2[NewShopScreen]
+    S2 --> S3{New city/area?}
+    S3 -->|Yes| S4[add_city / add_city_area]
+    S3 -->|No| S5[save_shop]
+    S4 --> S5
+    S5 --> S6[pin_shop optional]
+  end
+  subgraph Visits[Record Shop Visit]
+    V1[VisitScreen] --> V2{Shop or name present?}
+    V2 -->|Yes| V3[Pick reason + note <=280 chars]
+    V3 --> V4[Optional GPS capture]
+    V4 --> V5[record_shop_visit]
+  end

@@ -28,3 +28,15 @@ yarn-debug.log*
 yarn-error.log*
 logs
 *.log
+
+# Connect mobile (Expo)
+connect/node_modules/
+connect/.expo/
+connect/.env
+connect/.env.*
+!connect/.env.example
+connect/android/
+connect/ios/
+connect/dist/
+*.apk
+!releases/*.apk

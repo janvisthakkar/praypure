@@ -1,0 +1,5 @@
+flowchart LR
+  H[DistributorHomeScreen: Orders = Pending + Delivered + Low Stock] --> P[DistributorProfileScreen]
+  P --> P1[my_distributor_profile: details, areas, salesmen, parity totals]
+  P --> P2[distributor_salesman_visit_days: monthly IST coverage calendar]
+  P --> P3[ChangePasswordScreen / Sign Out]

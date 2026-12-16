@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph Stock[Current Stock - Grouped Catalogue]
+    D1[distributor_stock + ProductBrowser] --> D2[record_stock: opening/received/adjustment/count]
+    D1 --> D3[set_reorder_level]
+  end
+  subgraph Replenish[Replenishment Stock Orders]
+    R1[place_stock_order using per-distributor rates] --> R2[my_stock_orders + Placed by Admin badge]
+    R2 --> R3{submitted?}
+    R3 -->|Yes| R4[edit_stock_order / cancel_stock_order]
+    R3 -->|No| R5[Read-only until Admin fulfils]
+  end

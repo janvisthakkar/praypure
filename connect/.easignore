@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+.env.local
+dist/
+android/
+ios/
+
+# .env is gitignored. Keep it in the EAS archive so the iOS binary
+# gets the same public Supabase URL, publishable key, and feature flags
+# the local Android release was built with.
+!.env

@@ -1,0 +1,17 @@
+erDiagram
+  product_collections ||--o{ products : collection_id
+  product_collections ||--o{ product_price_history : collection_id
+  products ||--o{ product_price_history : product_id
+  distributors ||--o{ distributor_product_prices : distributor_id
+  products ||--o{ distributor_product_prices : product_id
+  distributors ||--o{ distributor_price_history : distributor_id
+  products ||--o{ distributor_price_history : product_id
+  orders ||--o{ order_lines : order_id
+  products ||--o{ order_lines : product_id
+  orders ||--o{ order_mix_lines : order_id
+  orders ||--o{ order_status_history : order_id
+  orders ||--o{ order_line_changes : order_id
+  orders ||--o{ order_deliveries : order_id
+  order_deliveries ||--o{ order_delivery_items : delivery_id
+  order_lines o|--o{ order_delivery_items : order_line_id
+  order_mix_lines o|--o{ order_delivery_items : order_mix_line_id

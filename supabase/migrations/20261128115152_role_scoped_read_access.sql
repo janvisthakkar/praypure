@@ -1,0 +1,22 @@
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
+create function private.is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.profiles where user_id=auth.uid() and active and role='admin') $$;
+create function private.can_distributor(d uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.active and (p.role='admin' or (p.role='distributor' and p.distributor_id=d) or (p.role='salesman' and exists(select 1 from public.sales_assignments a where a.employee_id=p.employee_id and a.distributor_id=d and a.status='active')))) $$;
+create function private.is_employee(e uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.profiles where user_id=auth.uid() and active and (role='admin' or (role='salesman' and employee_id=e))) $$;
+revoke all on function private.is_admin(), private.can_distributor(uuid), private.is_employee(uuid) from public,anon;
+grant execute on function private.is_admin(), private.can_distributor(uuid), private.is_employee(uuid) to authenticated;
+grant select on public.profiles,public.distributors,public.employees,public.sales_assignments,public.retailers,public.credit_openings,public.employee_payments,public.attendance,public.orders,public.order_lines,public.product_collections,public.business_settings to authenticated;
+create policy own_profile on public.profiles for select to authenticated using (user_id=auth.uid() or private.is_admin());
+create policy distributor_read on public.distributors for select to authenticated using (private.can_distributor(id));
+create policy employee_read on public.employees for select to authenticated using (private.is_employee(id));
+create policy assignment_read on public.sales_assignments for select to authenticated using (private.is_employee(employee_id));
+create policy retailer_read on public.retailers for select to authenticated using (private.can_distributor(distributor_id) or exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.active and p.retailer_id=retailers.id));
+create policy credit_read on public.credit_openings for select to authenticated using (private.is_admin() or exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.active and p.role='distributor' and p.distributor_id=credit_openings.distributor_id));
+create policy employee_payment_read on public.employee_payments for select to authenticated using (private.is_employee(employee_id));
+create policy attendance_read on public.attendance for select to authenticated using (private.is_employee(employee_id));
+create policy order_read on public.orders for select to authenticated using (private.can_distributor(distributor_id) or private.is_employee(employee_id) or exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.active and p.retailer_id=orders.retailer_id));
+create policy line_read on public.order_lines for select to authenticated using (exists(select 1 from public.orders o where o.id=order_lines.order_id));
+-- Trade prices visible only to administrators and distributors until separate customer-specific catalogue API is implemented.
+create policy collection_read on public.product_collections for select to authenticated using (private.is_admin() or exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.active and p.role='distributor'));
+create policy settings_read on public.business_settings for select to authenticated using (private.is_admin());
